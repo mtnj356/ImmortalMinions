@@ -1,0 +1,26 @@
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outline:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+body{font:13px/1.5 Helvetica,Arial,'Liberation Sans',FreeSans,sans-serif}a:focus{outline:1px dotted invert}hr{border:0 #ccc solid;border-top-width:1px;clear:both;height:0}h1{font-size:25px}h2{font-size:23px}h3{font-size:21px}h4{font-size:19px}h5{font-size:17px}h6{font-size:15px}ol{list-style:decimal}ul{list-style:square}li{margin-left:30px}p,dl,hr,h1,h2,h3,h4,h5,h6,ol,ul,pre,table,address,fieldset{margin-bottom:20px}
+
+body { background:#000000 url(/images/hill_background.jpg) top center repeat-x; color:#D5D5D5; }
+
+a { color:#AAA; }
+a:hover { color:#977; }
+
+#body { margin-top:20px; }
+
+#header { padding:10px 0 0 150px; }
+#header h1 { height:110px; background:url(/war/images/imm_logo.png) left top no-repeat; }
+#header a { display:block; width:450px; height:110px; text-decoration:none; }
+#header a span { visibility:hidden; }
+#header p { text-align:center; margin-top:40px; }
+
+.skull_box { margin-left:auto; margin-right:auto; width:960px; }
+.skull_box table { border:1px solid #900; width:100%; }
+.skull_box tr { height:30px; }
+.skull_box th { text-align:center; font-weight:bold; }
+.skull_box th, .skull_box td { padding:3px; border:1px solid #900; }
+.skull_box tr.player_details td { padding:10px; }
+.skull_box table table { border:1px solid #009; }
+.skull_box table table th, .skull_box table table td { border:1px solid #009; }
+.skull_box tr.player_details td table td { padding:3px; }

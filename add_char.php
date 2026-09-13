@@ -1,0 +1,58 @@
+<?php session_start(); ?>
+<?php
+include_once('inc/settings.php');
+db_connect();
+?>
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Immortal Minions - Player Control Panel</title>
+        <?php
+        include('common_head.php');
+        ?>
+
+    </head>
+    <body>
+        <?php
+        include('header.php');
+
+
+        $id = check_login();
+
+        if ($id == 0) {
+            login_form("add_char.php");
+        } else {
+            if (isset($_POST['vis'])) {
+                $sql = "UPDATE characters SET player_id=$id WHERE id=" . $_POST['add_id'];
+                $res = safe_query($sql);
+                ?>
+                Character Added<br>
+                <a href="usercp.php">Return to Control Panel</a>
+                <?php
+                } else {
+                $sql = "SELECT id, name FROM characters WHERE player_id=0 ORDER BY LCASE(name)";
+                $chars = safe_query($sql);
+                ?>
+                <form action="add_char.php" method="post">
+                    Select A Character to Add:
+                    <select name="add_id">
+                        <?php
+                        while ($char = $chars->fetch_array(MYSQLI_NUM)) {
+                            ?>
+                            <option value="<?php echo $char[0]; ?>"><?php echo $char[1]; ?></option>
+                            <?php
+                        }
+                        ?>
+                    </select>
+                    <input type="submit" value="Add">
+                    <input type="hidden" name="vis" value="1">
+                </form>
+                <?php
+            }
+        }
+
+        include('footer.php');
+        ?>
+
+    </body>
+</html>
