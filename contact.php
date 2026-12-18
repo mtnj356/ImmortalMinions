@@ -23,11 +23,14 @@ db_connect();
                 //send mail
                 $to = "webmaster@immortalminions.com";
                 $subject = "Immortal Minions - Contact Form";
+                // strip line breaks / validate so visitor input cannot inject mail headers
+                $contact_name = str_replace(array("\r", "\n"), ' ', isset($_POST['name']) ? (string) $_POST['name'] : '');
+                $contact_email = filter_var(trim(isset($_POST['email']) ? (string) $_POST['email'] : ''), FILTER_VALIDATE_EMAIL) ?: '';
                 $message = "Message from:\n\n"
-                        . "Name: " . $_POST['name'] . "\n"
-                        . "eMail: " . $_POST['email'] . "\n"
+                        . "Name: " . $contact_name . "\n"
+                        . "eMail: " . $contact_email . "\n"
                         . "---\n" . $_POST['body'] . "\n---\n";
-                $headers = "From: " . $_POST['email'] . "\nX-Mailer: PHP/" . phpversion();
+                $headers = "From: webmaster@immortalminions.com\r\nReply-To: " . $contact_email . "\r\nX-Mailer: PHP/" . phpversion();
                 //mail($to, $subject, $message, $headers);
                 echo "<br><p style='color:green'>Your message was sent!</p><br>";
             }
