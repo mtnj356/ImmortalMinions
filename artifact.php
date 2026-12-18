@@ -5,8 +5,8 @@ db_connect();
 <!DOCTYPE HTML>
 <html>
 <head>
-<title>Artifact Database</title>
-<?php include("common_head.php"); ?>
+<title>Dark Age of Camelot Artifact Database | Immortal Minions</title>
+<?php $page_description = "Browse every Dark Age of Camelot artifact with its bonuses at each level, from the Immortal Minions guild."; include("common_head.php"); ?>
 </head>
 <body>
 

@@ -1,15 +1,39 @@
 <?php
 include_once('inc/settings.php');
 db_connect();
+
+$artie_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+$artifact = '';
+$artie_row = null;
+if ($artie_id > 0) {
+    $res = safe_query("SELECT artifact,l0,l1,l2,l3,l4,l5,l6,l7,l8,l9,l10 FROM artifacts WHERE id=$artie_id");
+    $artie_row = $res->fetch_array(MYSQLI_ASSOC);
+}
+if (!$artie_row) {
+    http_response_code(404);
+    $page_title = 'Artifact not found - Immortal Minions';
+    $page_description = 'Dark Age of Camelot artifact database from the Immortal Minions guild.';
+} else {
+    $artifact = $artie_row['artifact'];
+    $page_title = $artifact . ' - Dark Age of Camelot Artifact | Immortal Minions';
+    $lvl0 = trim(preg_replace('/\s+/', ' ', (string) $artie_row['l0']));
+    $page_description = 'Dark Age of Camelot artifact ' . $artifact . ': bonuses at every level, 0 to 10.';
+    if ($lvl0 !== '' && $lvl0 !== 'n/a') {
+        $page_description .= ' Level 0: ' . $lvl0;
+    }
+    if (strlen($page_description) > 158) {
+        $page_description = rtrim(substr($page_description, 0, 155)) . '...';
+    }
+}
 ?>
 <!DOCTYPE HTML>
 <html>
     <head>
-        <title>Immortal Minions - Guild Roster - Detail</title>
+        <title><?php echo htmlspecialchars($page_title); ?></title>
         <?php
         include('common_head.php');
         ?>
-
+    </head>
     <body>
 
 
@@ -18,31 +42,20 @@ db_connect();
         ?>
 
         <div class="container">
-            <?php
-            $artie_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
-
-//get artie
-            if ($artie_id > 0) {
-                $sql = "SELECT artifact from artifacts"
-                        . " WHERE id=$artie_id";
-                list($artifact) = select_row($sql);
-            } else {
-                $name = "Other Arties";
-                $main = 0;
-            }
-            ?>
-
-            <h2><?php echo $artifact; ?>:</h2>
+            <?php if (!$artie_row) { ?>
+            <h2>Artifact not found</h2>
+            <p><a href="artifact.php">Back to the artifact list</a></p>
+            <?php } else { ?>
+            <h1><?php echo htmlspecialchars($artifact); ?></h1>
+            <p>Dark Age of Camelot artifact bonuses by level. <a href="artifact.php">All artifacts</a></p>
             <table cellpadding="0" cellspacing="0" border="0" width="100%">
 
 
                 <?php
-//get artifact info
-                $sql = "SELECT artifact,l0,l1,l2,l3,l4,l5,l6,l7,l8,l9,l10"
-                        . " FROM artifacts WHERE id=$artie_id";
-                $arties = safe_query($sql);
+//artifact info (already loaded above)
+                $arties = array($artie_row);
 
-                while ($artie = $arties->fetch_array(MYSQLI_ASSOC)) {
+                foreach ($arties as $artie) {
                     ?>	
 
                     <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">Artifact</td><td class="top_bdr bot_bdr lft_bdr rgt_bdr"><?php echo $artie['artifact']; ?></td></tr>
@@ -63,6 +76,7 @@ db_connect();
 ?>
 
             </table>
+            <?php } ?>
 
         </div>
 

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
 
-<meta name="description" content="Guild website for Dark Age of Camelot">
+<meta name="description" content="<?php echo htmlspecialchars(isset($page_description) ? $page_description : 'Guild website for Dark Age of Camelot', ENT_QUOTES); ?>">
 <meta name="keywords" content="Dark Age of Camelot, DAoC, Character Builder"> 
 
 <link href="inc/bootstrap/css/bootstrap.min.css" rel="stylesheet">

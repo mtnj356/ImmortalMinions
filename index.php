@@ -6,7 +6,7 @@ db_connect();
 <!DOCTYPE HTML>
 <html>
     <head>
-        <title>Immortal Minions - Homepage</title>
+        <title>Immortal Minions - Dark Age of Camelot Guild</title>
         <?php include("common_head.php"); ?>
     </head>
 

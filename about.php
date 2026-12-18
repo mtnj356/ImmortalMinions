@@ -5,8 +5,8 @@ db_connect();
 <!DOCTYPE HTML>
 <html>
     <head>
-        <title>Old Truck Buyer - About Us</title>
-        <?php include("common_head.php"); ?>
+        <title>About Us - Immortal Minions</title>
+        <?php $page_description = "Immortal Minions is a guild for the MMORPG Dark Age of Camelot. Roster, artifact and master level info."; include("common_head.php"); ?>
     </head>
 
     <body>

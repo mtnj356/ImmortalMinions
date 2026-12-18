@@ -5,7 +5,8 @@ db_connect();
 <!DOCTYPE HTML>
 <html>
     <head>
-        <?php include("common_head.php"); ?>
+        <title>Dark Age of Camelot Master Level Paths | Immortal Minions</title>
+        <?php $page_description = "Dark Age of Camelot master level paths by class, from the Immortal Minions guild."; include("common_head.php"); ?>
     </head>
     <body>
         <?php include("header.php"); ?>
