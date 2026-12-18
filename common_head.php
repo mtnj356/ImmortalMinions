@@ -8,6 +8,9 @@
 
 <link href="inc/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 <link href="inc/main.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<link href="inc/theme.css?v=20261218d" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#0e0c0b">
 <link href="favicon.ico" rel="shortcut icon">
 
 <script src="inc/jquery-1.12.0.min.js"></script>

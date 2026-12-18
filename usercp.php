@@ -42,6 +42,7 @@ db_connect();
                 <h2>User Control Panel</h2>
                 - <a href="add_char.php">Add Characters</a><br>
                 - <a href="remove_char.php">Remove Characters</a><br>
+                - <a href="logout.php">Log Out</a><br>
     <?php
     if ($_SESSION['admin'] == 1) {
         ?>

@@ -24,10 +24,13 @@ if (!$artie_row) {
     if (strlen($page_description) > 158) {
         $page_description = rtrim(substr($page_description, 0, 155)) . '...';
     }
+    // neighbouring artifacts for previous / next links
+    $prev = select_row("SELECT id, artifact FROM artifacts WHERE id < $artie_id ORDER BY id DESC LIMIT 1");
+    $next = select_row("SELECT id, artifact FROM artifacts WHERE id > $artie_id ORDER BY id ASC LIMIT 1");
 }
 ?>
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
     <head>
         <title><?php echo htmlspecialchars($page_title); ?></title>
         <?php
@@ -35,7 +38,6 @@ if (!$artie_row) {
         ?>
     </head>
     <body>
-
 
         <?php
         include('header.php');
@@ -48,34 +50,23 @@ if (!$artie_row) {
             <?php } else { ?>
             <h1><?php echo htmlspecialchars($artifact); ?></h1>
             <p>Dark Age of Camelot artifact bonuses by level. <a href="artifact.php">All artifacts</a></p>
-            <table cellpadding="0" cellspacing="0" border="0" width="100%">
 
-
+            <table class="im-stats">
                 <?php
-//artifact info (already loaded above)
-                $arties = array($artie_row);
-
-                foreach ($arties as $artie) {
-                    ?>	
-
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">Artifact</td><td class="top_bdr bot_bdr lft_bdr rgt_bdr"><?php echo $artie['artifact']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl0</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l0']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl1</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l1']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl2</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l2']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl3</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l3']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl4</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l4']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl5</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l5']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl6</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l6']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl7</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l7']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl8</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l8']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl9</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l9']; ?></td></tr>
-                    <tr><td class="top_bdr2 lft_bdr2 bot_bdr2">lvl10</td><td class="bot_bdr lft_bdr rgt_bdr"><?php echo $artie['l10']; ?></td></tr>
-
-    <?php
-}
-?>
-
+                for ($i = 0; $i <= 10; $i++) {
+                    $v = trim((string) $artie_row['l' . $i]);
+                    $na = ($v === '' || strtolower($v) === 'n/a');
+                    ?>
+                    <tr<?php echo $na ? ' class="na"' : ''; ?>><th scope="row">Level <?php echo $i; ?></th><td><?php echo $na ? '&mdash;' : htmlspecialchars($v); ?></td></tr>
+                    <?php
+                }
+                ?>
             </table>
+
+            <div class="im-pager">
+                <span><?php if ($prev) { ?><a href="artifact2.php?id=<?php echo (int) $prev[0]; ?>">&laquo; <?php echo htmlspecialchars($prev[1]); ?></a><?php } ?></span>
+                <span><?php if ($next) { ?><a href="artifact2.php?id=<?php echo (int) $next[0]; ?>"><?php echo htmlspecialchars($next[1]); ?> &raquo;</a><?php } ?></span>
+            </div>
             <?php } ?>
 
         </div>

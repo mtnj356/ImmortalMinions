@@ -1,21 +1,14 @@
-<br>
-
-<center>
+<div class="im-footer">
     <div class="container">
-<!--        <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-         im new bottom ad 
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-1551070322193503"
-             data-ad-slot="6230881301"
-             data-ad-format="auto"></ins>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>-->
+        <div class="im-realms"></div>
+        <div class="im-footer-links">
+            <a href="index.php">Home</a>
+            <a href="players.php">Roster</a>
+            <a href="artifact.php">Artifacts</a>
+            <a href="about.php">About</a>
+            <a href="contact.php">Contact</a>
+        </div>
+        <div>&copy; <?php echo date('Y'); ?> ImmortalMinions.com</div>
+        <small>Dark Age of Camelot and Warhammer Online are trademarks of their respective owners. This is an unofficial fan site.</small>
     </div>
-</center>
-
-
-<center>
-    @<?php echo date('Y'); ?> ImmortalMinions.com 
-</center>
+</div>

@@ -1,62 +1,45 @@
-<nav class="navbar navbar-inverse">
+<nav class="navbar navbar-inverse im-nav">
     <div class="container">
         <div class="navbar-header">
-            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar" aria-label="Toggle navigation">
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
-                <span class="icon-bar"></span> 
+                <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="index.php">ImmortalMinions.com</a>
         </div>
 
         <div class="navbar-collapse collapse" id="myNavbar">
             <ul class="nav navbar-nav navbar-left">
-                <li><a href="usercp.php">My Account</a></li>
-            </ul>                        
+                <li><a href="index.php">Home</a></li>
+                <li><a href="players.php">Guild Roster</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">DAoC Tools <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="artifact.php">Artifacts</a></li>
+                        <li><a href="new_armor.php">Sigil Armor</a></li>
+                        <li><a href="master_levels.php">Master Level Paths</a></li>
+                    </ul>
+                </li>
+                <li><a href="war/">Warhammer Online</a></li>
+            </ul>
             <ul class="nav navbar-nav navbar-right">
-                <li><a href="about.php">About Us</a></li>
-                <li><a href="contact.php">Contact Us</a></li>                
-                <li><a href="logout.php">Logout</a></li>
-
+                <li><a href="about.php">About</a></li>
+                <li><a href="contact.php">Contact</a></li>
+                <li><a href="usercp.php">Member Login</a></li>
             </ul>
         </div>
-
     </div>
 </nav>
 
-
-<div class="jumbotron">
+<header class="im-hero">
     <div class="container">
-        <div class="row">
-            <div class="col-md-2" align="center">
-        <img src="images/emblem_014.gif" alt="top banner image" width="100" height="100">
+        <img class="im-emblem" src="images/emblem_014.gif" alt="" width="72" height="72">
+        <div class="im-hero-text">
+            <div class="im-title">Immortal Minions</div>
+            <div class="im-sub">A Dark Age of Camelot Guild</div>
         </div>
-            <div class="col-md-8" align="center">
-        <h1>Immortal Minions</h1>
-        <p>Guild Website</p>
-        </div>
-            <div class="col-md-2" align="center">
-        <img src="images/emblem_014.gif" alt="top banner image" width="100" height="100">
-        </div>
-            
-        </div>
+        <img class="im-emblem im-emblem-r" src="images/emblem_014.gif" alt="" width="72" height="72">
     </div>
-</div> 
-
-
-<center>
-<div class="container">
-<!--<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
- im new top ad 
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-1551070322193503"
-     data-ad-slot="7986816105"
-     data-ad-format="auto"></ins>
-<script>
-(adsbygoogle = window.adsbygoogle || []).push({});
-</script>-->
-</div>
-</center>
-
-<br>
+    <div class="im-realms"></div>
+</header>
