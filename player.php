@@ -19,7 +19,7 @@ include('header.php');
     <div class="container">
     <?php
 
-$player_id = isset($_GET['id']) ? $_GET['id'] : 0;
+$player_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
 //get his name
 if($player_id > 0) {

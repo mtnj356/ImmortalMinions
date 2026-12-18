@@ -22,7 +22,7 @@ db_connect();
             login_form("remove_char.php");
         } else {
             if (isset($_POST['vis'])) {
-                $sql = "UPDATE characters SET player_id=0 WHERE id=" . $_POST['rem_id'];
+                $sql = "UPDATE characters SET player_id=0 WHERE player_id=" . (int) $id . " AND id=" . (int) $_POST['rem_id'];
                 $res = safe_query($sql);
                 ?>
                 Character Removed<br>

@@ -19,7 +19,7 @@ db_connect();
 
         <div class="container">
             <?php
-            $artie_id = isset($_GET['id']) ? $_GET['id'] : 0;
+            $artie_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
 //get artie
             if ($artie_id > 0) {

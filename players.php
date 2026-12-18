@@ -40,7 +40,7 @@ while($player = $users->fetch_array(MYSQLI_ASSOC)) {
 	//get player's stats
 	$sql = "SELECT COUNT(*), SUM(level), SUM(mlevel),"
 		. " SUM(totalrp), AVG(totalrp)"
-		. " FROM characters WHERE player_id=".$player['id'];
+		. " FROM characters WHERE player_id=".(int) $player['id'];
 	list($num_chars, $level, $mlevel, $rp, $arp) = select_row($sql);
 	
 	$rr = realmlevel($rp);

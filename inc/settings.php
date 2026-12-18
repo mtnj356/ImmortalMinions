@@ -34,7 +34,8 @@ function safe_query($query) {
     global $mysqli;
     $result = $mysqli->query($query);
     if (!$result) {
-        die("<p>MySQL query '$query' failed with error:<br>\n" . $mysqli->error . "</p>");
+        error_log("MySQL query failed: " . $mysqli->error . " | " . $query);
+        die("<p>Sorry, something went wrong.</p>");
     }
     return $result;
 }

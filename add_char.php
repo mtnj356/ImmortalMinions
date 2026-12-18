@@ -23,7 +23,7 @@ db_connect();
             login_form("add_char.php");
         } else {
             if (isset($_POST['vis'])) {
-                $sql = "UPDATE characters SET player_id=$id WHERE id=" . $_POST['add_id'];
+                $sql = "UPDATE characters SET player_id=" . (int) $id . " WHERE player_id=0 AND id=" . (int) $_POST['add_id'];
                 $res = safe_query($sql);
                 ?>
                 Character Added<br>

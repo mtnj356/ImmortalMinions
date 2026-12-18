@@ -9,10 +9,10 @@ db_connect();
 
 <?php
 
-$class_name = $_GET['class_name'];
+$class_name = isset($_GET['class_name']) ? $mysqli->real_escape_string($_GET['class_name']) : '';
 
 $sql = "SELECT * FROM realm_abilities WHERE class LIKE '%$class_name%'";
-$result = $conn->query($sql);
+$result = $mysqli->query($sql);
 
 if ($result->num_rows > 0) {
     // output data of each row
@@ -25,5 +25,5 @@ if ($result->num_rows > 0) {
 } else {
     echo "0 results";
 }
-$conn->close();
+$mysqli->close();
 ?>

@@ -53,8 +53,8 @@ db_connect();
                 //this runs 2nd
                 if ($_POST['step'] == 2) {
 
-                    $query = "SELECT line_id,name,'0' as spell FROM style_lines WHERE class_id = $_POST[class_id] " .
-                            "UNION SELECT line_id,name,'1' as spell FROM spell_lines WHERE class_id = $_POST[class_id] ";
+                    $query = "SELECT line_id,name,'0' as spell FROM style_lines WHERE class_id = " . (int) $_POST['class_id'] . " " .
+                            "UNION SELECT line_id,name,'1' as spell FROM spell_lines WHERE class_id = " . (int) $_POST['class_id'] . " ";
 
                     if ($result = $conn->query($query)) {
                         echo "<form action='admin_update_class.php' method='post'>";
@@ -79,7 +79,7 @@ db_connect();
 
                     if ($is_spell == 0) {
 
-                        $query = "SELECT style_id,level,name,pre,attack,defense,fatigue,damage,effect FROM new_styles WHERE line_id = SUBSTRING('$_POST[line_id]',2)";
+                        $query = "SELECT style_id,level,name,pre,attack,defense,fatigue,damage,effect FROM new_styles WHERE line_id = SUBSTRING('" . $mysqli->real_escape_string($_POST['line_id']) . "',2)";
 
                         if ($result = $conn->query($query)) {
                             $count = $result->num_rows;
@@ -113,7 +113,7 @@ db_connect();
                     }
 
                     if ($is_spell == 1) {
-                        $query = "SELECT spell_id,level,new_spells.name,target,cast_durr_re,range_rad,effect,cost FROM new_spell_types,new_spells WHERE line_id = SUBSTRING('$_POST[line_id]',2) AND new_spell_types.type_id = new_spells.type_id order by level";
+                        $query = "SELECT spell_id,level,new_spells.name,target,cast_durr_re,range_rad,effect,cost FROM new_spell_types,new_spells WHERE line_id = SUBSTRING('" . $mysqli->real_escape_string($_POST['line_id']) . "',2) AND new_spell_types.type_id = new_spells.type_id order by level";
 
                         if ($result = $conn->query($query)) {
                             $count = $result->num_rows;
@@ -159,8 +159,9 @@ db_connect();
                     $damage = $_POST['damage'];
                     $effect = $_POST['effect'];
 
-                    for ($i = 0; $i < $_POST['count']; $i++) {
-                        $query = "UPDATE new_styles SET level = '$level[$i]', name = '$name[$i]', pre = '$pre[$i]', attack = '$attack[$i]', defense = '$defense[$i]', fatigue = '$fatigue[$i]', damage = '$damage[$i]', effect = '$effect[$i]' WHERE style_id = '$style_id[$i]'";
+                    for ($i = 0; $i < (int) $_POST['count']; $i++) {
+                        $e = function ($a) use ($i, $mysqli) { return $mysqli->real_escape_string(isset($a[$i]) ? $a[$i] : ''); };
+                        $query = "UPDATE new_styles SET level = '{$e($level)}', name = '{$e($name)}', pre = '{$e($pre)}', attack = '{$e($attack)}', defense = '{$e($defense)}', fatigue = '{$e($fatigue)}', damage = '{$e($damage)}', effect = '{$e($effect)}' WHERE style_id = '{$e($style_id)}'";
                         if ($result = $conn->query($query)) {
                             echo "Sucess!" . "<br>";
                         }
@@ -179,8 +180,9 @@ db_connect();
                     $effect = $_POST['effect'];
                     $cost = $_POST['cost'];
 
-                    for ($i = 0; $i < $_POST['count']; $i++) {
-                        $query = "UPDATE new_spells SET level = '$level[$i]', name = '$name[$i]', target = '$target[$i]', cast_durr_re = '$cast_durr_re[$i]', range_rad = '$range_radius[$i]', effect = '$effect[$i]', cost = '$cost[$i]' WHERE spell_id = '$spell_id[$i]'";
+                    for ($i = 0; $i < (int) $_POST['count']; $i++) {
+                        $e = function ($a) use ($i, $mysqli) { return $mysqli->real_escape_string(isset($a[$i]) ? $a[$i] : ''); };
+                        $query = "UPDATE new_spells SET level = '{$e($level)}', name = '{$e($name)}', target = '{$e($target)}', cast_durr_re = '{$e($cast_durr_re)}', range_rad = '{$e($range_radius)}', effect = '{$e($effect)}', cost = '{$e($cost)}' WHERE spell_id = '{$e($spell_id)}'";
                         if ($result = $conn->query($query)) {
                             echo "Sucess!" . "<br>";;
                         }

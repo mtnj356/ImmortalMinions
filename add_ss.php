@@ -39,7 +39,7 @@ function show_form($err) {
 }
 
 function add_ss() {
-	global $id;
+	global $id, $mysqli;
 	
 	if(!isset($_POST['vis'])) { return array(false, ''); }
 	
@@ -54,10 +54,10 @@ function add_ss() {
 		return array(false, "File Upload Error, Try Again");
 	}
 	
-	$pic_name = mysql_real_escape_string($_POST['pic_name']);
-	$pic_desc = mysql_real_escape_string($_POST['pic_desc']);
+	$pic_name = $mysqli->real_escape_string($_POST['pic_name']);
+	$pic_desc = $mysqli->real_escape_string($_POST['pic_desc']);
 	
-	$sql = "INSERT INTO screenshots SET player_id=$id, link='$img_name', "
+	$sql = "INSERT INTO screenshots SET player_id=" . (int) $id . ", link='" . $mysqli->real_escape_string($img_name) . "', "
 		. "name='$pic_name', pic_desc='$pic_desc', date_added=NOW()";
 	$res = safe_query($sql);
 	
