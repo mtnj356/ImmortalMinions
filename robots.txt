@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /usercp.php
+Disallow: /add_char.php
+Disallow: /remove_char.php
+Disallow: /add_ss.php
+Disallow: /logout.php
+Disallow: /admin
+Disallow: /war/
+
+Sitemap: https://www.immortalminions.com/sitemap.xml
