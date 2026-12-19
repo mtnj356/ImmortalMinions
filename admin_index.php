@@ -28,6 +28,7 @@ db_connect();
                 - <a href="admin_update_class.php">Update class</a><br>
                 - <a href="admin_update_class_by_file.php">Update class by file</a><br>
                 - <a href="admin_insert_data.php">Insert data</a><br>
+                - <a href="admin_messages.php">Contact messages</a><br>
                 <?php
             }
             ?>
